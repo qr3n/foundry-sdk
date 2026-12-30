@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foundry-sdk"
+dynamic = ["version"]
+description = "Async HTTP, WebSocket and SSE client for Foundry Gateway"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.0",
+    "regex>=2024.11.6",
+    "websockets>=14.0",
+    "pydantic>=2.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["foundry_sdk", "foundry_sdk.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = {attr = "foundry_sdk.__version__"}
+
+[tool.setuptools.package-data]
+foundry_sdk = ["py.typed", "GUIDE.md", "API.md"]
